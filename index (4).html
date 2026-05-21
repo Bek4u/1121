@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Голланд өвчин — Монгол улс</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#d8dde8;font-size:13px}
+.hdr{background:#161c2d;border-bottom:1px solid #2a3347;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:50px;position:sticky;top:0;z-index:200}
+.logo{font-size:16px;font-weight:700;color:#5b8fe8;font-family:Arial,sans-serif}
+.logo small{font-size:10px;color:#7a8599;font-weight:400}
+.hdr-r{font-size:10px;color:#7a8599;text-align:right;font-family:Arial,sans-serif;line-height:1.5}
+.hero{background:linear-gradient(135deg,#141927,#1c2438);padding:1.4rem 2rem 1.1rem;border-bottom:1px solid #2a3347}
+.hero h1{font-size:21px;font-weight:700;color:#d8dde8;line-height:1.35;max-width:720px}
+.hero h1 em{color:#5b8fe8;font-style:normal}
+.hero-meta{display:flex;gap:1.2rem;margin-top:.6rem;flex-wrap:wrap;font-size:11px;color:#7a8599;font-family:Arial,sans-serif}
+.hero-meta b{color:#d8dde8}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);background:#161c2d;border-bottom:1px solid #2a3347}
+.kpi{padding:.8rem 1rem;border-right:1px solid #2a3347;position:relative;overflow:hidden}
+.kpi:last-child{border-right:0}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#5b8fe8}
+.kpi.t::after{background:#3dbfbf}.kpi.g::after{background:#f0b429}
+.kl{font-size:10px;color:#7a8599;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;font-family:Arial,sans-serif}
+.kv{font-size:22px;font-weight:700;color:#5b8fe8;line-height:1}
+.kpi.t .kv{color:#3dbfbf}.kpi.g .kv{color:#f0b429}
+.ks{font-size:10px;color:#7a8599;margin-top:2px;font-family:Arial,sans-serif}
+.ctrls{background:#161c2d;border-bottom:1px solid #2a3347;padding:.6rem 2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.clbl{font-size:10px;color:#7a8599;text-transform:uppercase;letter-spacing:.4px;font-weight:600;font-family:Arial,sans-serif}
+select,button{font-family:Arial,sans-serif;font-size:12px;border:1px solid #2a3347;border-radius:6px;padding:.28rem .65rem;background:#1c2438;color:#d8dde8;cursor:pointer;outline:none}
+.btn{color:#7a8599}.btn.on{background:#5b8fe8;color:#fff;border-color:#5b8fe8;font-weight:600}
+.sep{width:1px;height:16px;background:#2a3347;margin:0 .15rem}
+.grid{padding:1rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:#161c2d;border-radius:10px;border:1px solid #2a3347;box-shadow:0 2px 16px rgba(0,0,0,.5);overflow:hidden}
+.ch{padding:.65rem 1rem .45rem;border-bottom:1px solid #2a3347}
+.ct{font-size:13px;font-weight:700;color:#d8dde8}
+.cs{font-size:10px;color:#7a8599;margin-top:2px;font-family:Arial,sans-serif}
+.cb{padding:.6rem .85rem .85rem}
+.cw{position:relative;width:100%}
+.ins{margin-top:.5rem;padding:.4rem .6rem;background:#1c2438;border-radius:5px;font-size:11px;color:#7a8599;line-height:1.55;border-left:2px solid #2a3347;font-family:Arial,sans-serif}
+.ins b{color:#d8dde8}.ins .hi{color:#5b8fe8}
+.full{grid-column:1/-1}
+.mr{display:flex;align-items:center;gap:.4rem;padding:.2rem 0;border-bottom:1px solid #1c2438}
+.ml{width:130px;font-size:11px;color:#7a8599;flex-shrink:0;font-family:Arial,sans-serif}
+.mbw{flex:1;background:#252e42;border-radius:3px;height:12px;overflow:hidden}
+.mb{height:100%;border-radius:3px;background:#5b8fe8}
+.mv{width:40px;text-align:right;font-size:11px;font-weight:700;color:#5b8fe8;flex-shrink:0;font-family:Arial,sans-serif}
+.fl{display:flex;flex-direction:column;align-items:center;gap:0;padding:.2rem 0}
+.fb{border-radius:6px;padding:.4rem 1rem;font-size:13px;font-weight:700;text-align:center;min-width:195px}
+.fb.a{background:#5b8fe8;color:#fff}.fb.b{background:#1c2438;color:#d8dde8;border:1px solid #2a3347}
+.fa{font-size:15px;color:#2a3347;margin:2px 0;line-height:1}
+.fsp{display:flex;gap:1rem;width:100%;justify-content:center;margin-top:4px}
+.fsu{flex:1;max-width:200px}
+.fsh{border-radius:5px 5px 0 0;padding:.28rem .6rem;font-size:12px;font-weight:700}
+.fsh.bk{background:#2a3347;color:#d8dde8;border-top:2px solid #d8dde8}
+.fsh.tl{background:#1a3030;color:#3dbfbf;border-top:2px solid #3dbfbf}
+.fbd{background:#13192a;border-radius:0 0 5px 5px;padding:.4rem .6rem;font-size:11px;color:#7a8599;line-height:1.6;border:1px solid #2a3347;border-top:0;font-family:Arial,sans-serif}
+.fbd li{margin-left:.8rem;margin-bottom:1px}
+.tl{position:relative;padding-left:1rem}
+.tl::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:1px;background:#2a3347}
+.tli{position:relative;margin-bottom:.75rem}
+.td{position:absolute;left:-1rem;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid #5b8fe8;background:#0d1117}
+.td.t{border-color:#3dbfbf}.td.g{border-color:#f0b429}.td.r{border-color:#e85555}
+.ty{font-size:10px;font-weight:700;color:#5b8fe8;font-family:Arial,sans-serif}
+.ty.t{color:#3dbfbf}.ty.g{color:#f0b429}.ty.r{color:#e85555}
+.tt{font-size:11px;color:#7a8599;line-height:1.4;margin-top:1px;font-family:Arial,sans-serif}
+.tt b{color:#d8dde8}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.3rem}
+.cc{background:#1c2438;border-radius:7px;padding:.5rem .7rem;border:1px solid #2a3347}
+.cn{font-size:11px;font-weight:700;color:#d8dde8;margin-bottom:.25rem}
+.cr{display:flex;justify-content:space-between;font-size:10px;color:#7a8599;font-family:Arial,sans-serif;margin-bottom:1px}
+.cr b{color:#d8dde8}
+.cst{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;margin-top:3px;font-weight:600;font-family:Arial,sans-serif}
+.cst.bad{background:#3d1515;color:#e85555}.cst.ok{background:#1a3d1a;color:#3dca7a}.cst.warn{background:#3d2f0a;color:#f0b429}
+.corr{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.crb{display:flex;align-items:center;gap:.35rem;background:#1c2438;border-radius:5px;padding:.25rem .5rem;border:1px solid #2a3347}
+.crv{font-size:13px;font-weight:700;color:#5b8fe8}.crl{font-size:10px;color:#7a8599;font-family:Arial,sans-serif}
+.sh{padding:1rem 2rem .5rem;display:flex;align-items:baseline;gap:.6rem}
+.sh h2{font-size:14px;font-weight:700;color:#d8dde8;border-bottom:2px solid #5b8fe8;padding-bottom:.15rem}
+.sh span{font-size:10px;color:#7a8599;font-family:Arial,sans-serif}
+.ft{padding:.85rem 2rem;font-size:10px;color:#7a8599;border-top:1px solid #2a3347;background:#161c2d;font-family:Arial,sans-serif;line-height:1.7}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.fsp{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">UFE <small>· ЭКОНОМ. ТЭНХИМ</small></div>
+  <div class="hdr-r">Монгол улс 2010–2025<br>ҮСХ · World Bank · EITI · LME</div>
+</header>
+
+<div class="hero">
+  <h1>"<em>Голланд өвчин</em>": Монгол Улсын эдийн засагт энэ үзэгдэл ажиглагдсан эсэхийг үнэлэх</h1>
+  <div class="hero-meta">
+    <span><b>Гүйцэтгэсэн:</b> Б.Бат-Амгалан · М.Билгүүн · Д.Билгүүндэлгэр</span>
+    <span><b>Онол:</b> Корден &amp; Нири (1982/1984)</span>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="kl">Эрдэс экспорт 2025</div><div class="kv">85%</div><div class="ks">Нийт экспортод</div></div>
+  <div class="kpi"><div class="kl">ДНБ өсөлт 2025</div><div class="kv">5.3%</div><div class="ks">ҮСХ бодит Q1–Q4</div></div>
+  <div class="kpi t"><div class="kl">Импорт / ДНБ 2024</div><div class="kv">49%</div><div class="ks">Түүхэн дээд</div></div>
+  <div class="kpi"><div class="kl">ГШХО уул уурхай</div><div class="kv">83.9%</div><div class="ks">2024-Q3</div></div>
+  <div class="kpi g"><div class="kl">Орц-гарцын үржүүлэгч</div><div class="kv">1.39</div><div class="ks">Сул дотоодын уялдаа</div></div>
+</div>
+
+<div class="ctrls">
+  <span class="clbl">Хугацаа</span>
+  <select id="yr" onchange="go()">
+    <option value="all">2010–2025</option>
+    <option value="boom">2010–2014</option>
+    <option value="bust">2015–2020</option>
+    <option value="rec">2021–2025</option>
+  </select>
+  <div class="sep"></div>
+  <span class="clbl">Харагдац</span>
+  <button class="btn on" onclick="sv('all',this)">Бүгд</button>
+  <button class="btn" onclick="sv('exp',this)">Экспорт</button>
+  <button class="btn" onclick="sv('mac',this)">Макро</button>
+  <button class="btn" onclick="sv('fdi',this)">ГШХО</button>
+  <button class="btn" onclick="sv('ioa',this)">Орц-гарц</button>
+</div>
+
+<div class="grid" id="g">
+  <div class="card" id="c1">
+    <div class="ch"><div class="ct">Экспортын бүтэц 2010–2025</div><div class="cs">Эрдэс vs уул уурхайн бус</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch1"></canvas></div>
+    <div class="ins"><b>Эрдэс 81%→85%:</b> Уул уурхайн бус экспорт <span class="hi">19%→15%</span> болж буурсан нь бодит ханшийн чангаралтын тод илрэл.</div></div>
+  </div>
+  <div class="card" id="c2">
+    <div class="ch"><div class="ct">Уул уурхайн бус экспорт &amp; Зэсийн үнэ</div><div class="cs">Зэс үнэтэй урвуу хамааралтай — r ≈ −0.65</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch2"></canvas></div>
+    <div class="ins">Зэсийн үнэ өсөхөд ханш чангарч уул уурхайн бус экспортын <b>өрсөлдөх чадвар буурдаг</b> — Корден &amp; Нири (1984).</div></div>
+  </div>
+  <div class="card" id="c3">
+    <div class="ch"><div class="ct">ДНБ өсөлт &amp; Нүүрс/Зэсийн үнэ 2010–2025</div><div class="cs">ҮСХ бодит өгөгдөл · r(ДНБ, Нүүрс) ≈ +0.70</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch3"></canvas></div>
+    <div class="ins"><b>2011:</b> Нүүрс $121/т → ДНБ <span class="hi">17.3%</span> &nbsp; <b>2016:</b> $62/т → 1.2% &nbsp; <b>2025:</b> $95/т → 5.3%</div></div>
+  </div>
+  <div class="card" id="c4">
+    <div class="ch"><div class="ct">Импорт / ДНБ — Зардлын нөлөөний нотолгоо</div><div class="cs">Уул уурхайн орлого → дотоод эрэлт → импорт гинж</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch4"></canvas></div>
+    <div class="ins"><b>2024 онд 49%</b> — түүхэн дээд. Импорт $11.6 тэрбумд хүрсэн нь зардлын нөлөөний шуурхай илрэл.</div></div>
+  </div>
+  <div class="card" id="c5">
+    <div class="ch"><div class="ct">Уул уурхай → Төсвийн орлого &amp; Нүүрсний үнэ</div><div class="cs">Нүүрсний мөчлөгт төсвийн хатуу хамаарал</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch5"></canvas></div>
+    <div class="ins"><b>2022–23: 30%+</b> нүүрсний оргилтой давхцсан. 2025 онд $95/т болоход орлого буурч дарамт нэмэгдсэн.</div></div>
+  </div>
+  <div class="card" id="c6">
+    <div class="ch"><div class="ct">ГШХО-д уул уурхайн хувь 2018–2024</div><div class="cs">Хөрөнгийн нөөц шилжилт — бусад салбарт хүрэхгүй</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch6"></canvas></div>
+    <div class="ins"><b>2018: 77% → 2024-Q3: 83.9%</b> (Chambers &amp; Partners). Боловсруулах, ХАА санхүүгийн нөөцөөс шахагдана.</div></div>
+  </div>
+  <div class="card" id="c7">
+    <div class="ch"><div class="ct">Боловсруулах үйлдвэрлэл vs Уул уурхай / ДНБ</div><div class="cs">Тагүчи (2018) VAR: уул уурхай нэмэгдэхэд боловсруулах шахагдана</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch7"></canvas></div>
+    <div class="ins"><b>8.5%→7.1%</b> буурсан (World Bank). Авралт-Од нар (2012) ба Тагүчи (2018) дүгнэлттэй нийцнэ.</div></div>
+  </div>
+  <div class="card" id="c8">
+    <div class="ch"><div class="ct">Уул уурхайн цалин vs Улсын дундаж 2015–2025</div><div class="cs">Нөөц шилжилтийн нөхцөл — +40–47% ялгаа</div></div>
+    <div class="cb"><div class="cw" style="height:210px"><canvas id="ch8"></canvas></div>
+    <div class="ins">Уул уурхайн өндөр цалин ажиллах хүчийг татдаг → ХАА, боловсруулах салбараас хүч гарна → <b>өрсөлдөх чадвар буурна</b>.</div></div>
+  </div>
+</div>
+
+<div class="sh"><h2>Онолын механизм &amp; Монголын цаглабар</h2><span>Корден &amp; Нири (1982/1984) · Авралт-Од нар (2012)</span></div>
+<div class="grid">
+  <div class="card" id="imec">
+    <div class="ch"><div class="ct">Голланд өвчний дамжих суваг</div><div class="cs">Монголд зардлын нөлөө давамгайлсан, нөөц шилжилт хэсэгчлэн</div></div>
+    <div class="cb">
+      <div class="fl">
+        <div class="fb a">Голланд өвчин — Уул уурхайн бум</div>
+        <div class="fa">↓</div>
+        <div class="fb b">Дамжих суваг</div>
+        <div class="fa">↓</div>
+        <div class="fsp">
+          <div class="fsu">
+            <div class="fsh bk">Нөөц шилжилтийн нөлөө</div>
+            <div class="fbd"><ul>
+              <li>Уул уурхайн өндөр цалин ажиллах хүчийг татна</li>
+              <li>ХАА, боловсруулах салбараас хөрөнгө гарна</li>
+              <li>Бусад салбарын өрсөлдөх чадвар буурна</li>
+            </ul></div>
+          </div>
+          <div class="fsu">
+            <div class="fsh tl">Зардлын нөлөө</div>
+            <div class="fbd"><ul>
+              <li>Экспортын орлого → дотоодын эрэлт тэлнэ</li>
+              <li>Инфляц, валютын ханш чангарна</li>
+              <li>Уул уурхайн бус экспорт сулрана</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="itl">
+    <div class="ch"><div class="ct">Монгол улсын Голланд өвчний цаглабар</div><div class="cs">Түүхэн мөчлөгийн гол үйл явдлууд 2008–2025</div></div>
+    <div class="cb">
+      <div class="tl">
+        <div class="tli"><div class="td"></div><div class="ty">2008–2009</div><div class="tt">Дэлхийн санхүүгийн хямрал. Оюу Толгой, Таван Толгойн хөрөнгө оруулалт эхэлсэн.</div></div>
+        <div class="tli"><div class="td g"></div><div class="ty g">2011 — ДНБ 17.3%</div><div class="tt">Нүүрс $121/т, зэс $8,828/т. <b>Дээд цэг.</b> ГШО ДНБ-ийн 50%+. Голланд өвчний эхний шинж илэрсэн.</div></div>
+        <div class="tli"><div class="td"></div><div class="ty">2014–2016</div><div class="tt">Нүүрс $58–72/т болсон. ДНБ өсөлт <b>1.2%</b>-д унасан.</div></div>
+        <div class="tli"><div class="td r"></div><div class="ty r">2020 — ДНБ −4.6%</div><div class="tt">COVID-19 + Хятадын хилийн хаалт. Нүүрсний экспорт огцом буурсан.</div></div>
+        <div class="tli"><div class="td t"></div><div class="ty t">2022 — Нүүрс $170/т</div><div class="tt">Инфляц <b>15.2%</b>-д хүрсэн. Импорт/ДНБ 56%. Зардлын нөлөө хамгийн тод.</div></div>
+        <div class="tli"><div class="td"></div><div class="ty">2024–2025</div><div class="tt">Оюу Толгойн гүний тэлэлт. Зэс $9,800/т. Нүүрс $95/т болоход Q1 ДНБ 2.4%.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card full" id="icc">
+    <div class="ch"><div class="ct">Улс орнуудын харьцуулалт</div><div class="cs">Монгол улс дэлхийн дүр зурагт хэрхэн байрладаг вэ?</div></div>
+    <div class="cb">
+      <div class="cg">
+        <div class="cc"><div class="cn">🇲🇳 Монгол улс</div><div class="cr">Эрдэс экспорт <b>85%+</b></div><div class="cr">Үржүүлэгч <b>1.39</b></div><div class="cr">Баялгийн сан <b>дутмаг</b></div><div class="cr">r(ДНБ, Нүүрс) <b>+0.70</b></div><span class="cst bad">Зардлын нөлөө давамгайлсан</span></div>
+        <div class="cc"><div class="cn">🇳🇱 Нидерланд (1960-аад)</div><div class="cr">Байгалийн хийн нөлөө <b>өндөр</b></div><div class="cr">Боловсруулах экспорт <b>буурсан</b></div><div class="cr">Бодит ханш <b>чангарсан</b></div><div class="cr">The Economist <b>1977</b></div><span class="cst bad">Голланд өвчний анхны жишээ</span></div>
+        <div class="cc"><div class="cn">🇳🇴 Норвеги</div><div class="cr">Газрын тос ДНБ-д <b>~20%</b></div><div class="cr">Тогтворжуулалтын сан <b>$1.7 тэрбум</b></div><div class="cr">Бодит ханш <b>удирдлагатай</b></div><div class="cr">Төрөлжилт <b>хадгалсан</b></div><span class="cst ok">Амжилттай даван туулсан</span></div>
+        <div class="cc"><div class="cn">🇨🇱 Чили</div><div class="cr">Зэс нийт экспортод <b>~55%</b></div><div class="cr">CODELCO зэс сан <b>байгуулсан</b></div><div class="cr">Боловсруулах <b>харьцангуй тогтвортой</b></div><div class="cr">Монголтой харьцуулбал <b>илүү төрөлжсөн</b></div><span class="cst warn">Хэсэгчилсэн амжилт</span></div>
+        <div class="cc"><div class="cn">🇧🇴 Боливи</div><div class="cr">Байгалийн хий <b>95%+ экспорт</b></div><div class="cr">Боловсруулах сектор <b>маш сул</b></div><div class="cr">Монголтой төстэй <b>хэт хамаарал</b></div><div class="cr">Инфляц <b>хэт өндөр</b></div><span class="cst bad">Нөөц шилжилт тод</span></div>
+        <div class="cc"><div class="cn">🇦🇴 Ангол</div><div class="cr">Газрын тос ДНБ-д <b>~30%</b></div><div class="cr">Тогтворжуулалтын сан <b>байхгүй</b></div><div class="cr">Боловсруулах сектор <b>бараг байхгүй</b></div><div class="cr">Инфляци <b>20%+</b></div><span class="cst bad">Байгалийн баялгийн харааль</span></div>
+      </div>
+      <div class="ins" style="margin-top:.6rem"><b>Дүгнэлт:</b> Монгол улс Норвегийн нэгэн адил <b>Тогтворжуулалтын сан</b> байгуулж орлогыг шууд зарцуулахгүй байх бодлого хэрэгжүүлэх нь Голланд өвчний сөрөг нөлөөг бууруулах хамгийн үр дүнтэй арга юм.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sh"><h2>Орц-гарцын шинжилгээ &amp; Хамаарал</h2><span>2022 оны хүснэгт · Word судалгааны үр дүн</span></div>
+<div class="grid">
+  <div class="card" id="imult">
+    <div class="ch"><div class="ct">Буцах холбооны үржүүлэгч (нийт: 1.39)</div><div class="cs">Уул уурхайн 100₮ өсөхөд бусад салбар хэдэн ₮ өсөх боломжтой?</div></div>
+    <div class="cb" id="mults"></div>
+  </div>
+  <div class="card" id="isc">
+    <div class="ch"><div class="ct">Хамаарлын диаграм — Нүүрс &amp; Зэс vs ДНБ өсөлт</div><div class="cs">Том цэг = 2025 он</div></div>
+    <div class="cb">
+      <div class="cw" style="height:270px"><canvas id="chsc"></canvas></div>
+      <div class="corr">
+        <div class="crb"><div class="crv">+0.70</div><div class="crl">Нүүрс–ДНБ<br>хамаарал</div></div>
+        <div class="crb"><div class="crv">+0.63</div><div class="crl">Зэс–ДНБ<br>хамаарал</div></div>
+        <div class="crb"><div class="crv">~50%</div><div class="crl">ДНБ өөрчлөлтийн<br>тайлбарлагдах хувь</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ft">
+  <b>Эх сурвалж:</b> ҮСХ (1212.mn) · World Bank · EITI Mongolia · Chambers &amp; Partners (2025) · IEA · London Metal Exchange · ADB · FocusEconomics<br>
+  <b>Судалгаа:</b> Корден &amp; Нири (1982/1984) · Авралт-Од нар (2012) · Тагүчи &amp; Булганхүү (2018) · Сакс &amp; Уорнер (1995/2001)<br>
+  <b>Гүйцэтгэсэн:</b> Б.Бат-Амгалан /B22FA1553/ · М.Билгүүн /B22FA1557/ · Д.Билгүүндэлгэр /B22FA1559/
+</div>
+
+<script>
+Chart.defaults.font.family = 'Arial,sans-serif';
+Chart.defaults.color = '#7a8599';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+var A = '#5b8fe8';
+var T = '#3dbfbf';
+var G = '#f0b429';
+var R = '#e85555';
+var GR = '#5a6478';
+
+var YRS = [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+var GDP = [6.4,17.3,12.3,11.6,7.8,2.4,1.2,5.3,7.2,5.1,-4.6,1.4,5.0,7.4,4.9,5.3];
+var COAL = [98,121,95,88,72,58,62,84,107,87,65,130,170,145,128,95];
+var COP = [7533,8828,7962,7332,6863,5495,4868,6166,6530,6000,6174,9317,8773,8490,9142,9800];
+var MIN = [81,85,89,82,87,71,79,84,85,84,84,86,87,86,85,85];
+var IMP = [40,47,55,53,45,38,36,44,50,48,40,42,56,55,49,47];
+var MDN = [18,25,22,20,18,14,12,15,17,15,13,16,25,22,20,19];
+var MFG = [8.5,8.0,7.8,7.5,7.2,7.0,6.8,7.1,7.3,7.0,6.9,7.0,7.1,7.2,7.3,7.5];
+var BYR = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+var BSH = [22,18,24,24,25,26,28,31,30,28,24];
+var BCL = [58,62,84,107,87,65,130,170,145,128,95];
+var FYR = [2018,2019,2020,2021,2022,2023,2024];
+var FSH = [77,75,73,71,71,72,84];
+var SYR = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+var SMN = [1.95,1.88,2.10,2.35,2.48,2.20,2.65,3.10,3.45,3.80,4.10];
+var SAV = [1.30,1.25,1.40,1.58,1.68,1.55,1.80,2.15,2.42,2.68,2.80];
+
+var chs = {};
+function mk(id, cfg) {
+  if (chs[id]) chs[id].destroy();
+  chs[id] = new Chart(document.getElementById(id), cfg);
+}
+
+function rng() {
+  var v = document.getElementById('yr').value;
+  if (v === 'boom') return [2010,2014];
+  if (v === 'bust') return [2015,2020];
+  if (v === 'rec')  return [2021,2025];
+  return [2010,2025];
+}
+
+function fil(yr, va, mn, mx) {
+  var y = [], v = [];
+  for (var i = 0; i < yr.length; i++) {
+    if (yr[i] >= mn && yr[i] <= mx) { y.push(yr[i]); v.push(va[i]); }
+  }
+  return [y, v];
+}
+
+var gOpts = {color:'rgba(255,255,255,0.05)'};
+var tOpts = {font:{size:9}, color:'#7a8599'};
+
+function go() {
+  var r = rng();
+  var mn = r[0], mx = r[1];
+  var tmp;
+
+  // ch1
+  tmp = fil(YRS, MIN, mn, mx);
+  var y1 = tmp[0], m1 = tmp[1];
+  var n1 = m1.map(function(v){return 100-v;});
+  mk('ch1', {type:'bar', data:{labels:y1.map(String), datasets:[
+    {label:'Эрдэс бүтээгдэхүүн (%)', data:m1, backgroundColor:A+'cc'},
+    {label:'Уул уурхайн бус (%)', data:n1, backgroundColor:T+'88'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{stacked:true, ticks:tOpts, grid:gOpts}, y:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}}}});
+
+  // ch2
+  tmp = fil(YRS, MIN.map(function(v){return 100-v;}), mn, mx);
+  var y2 = tmp[0], nm2 = tmp[1];
+  var cp2 = fil(YRS, COP.map(function(v){return Math.round(v/100*10)/10;}), mn, mx)[1];
+  mk('ch2', {type:'line', data:{labels:y2.map(String), datasets:[
+    {label:'Уул уурхайн бус (%)', data:nm2, borderColor:A, backgroundColor:A+'18', fill:true, tension:.3, pointRadius:3, yAxisID:'y'},
+    {label:'Зэс ÷100 ($/т)', data:cp2, borderColor:T, borderDash:[5,4], fill:false, tension:.3, pointRadius:3, yAxisID:'y2'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}, y2:{position:'right', grid:{display:false}, ticks:{font:{size:9}, color:'#7a8599'}}}}});
+
+  // ch3
+  tmp = fil(YRS, GDP, mn, mx);
+  var y3 = tmp[0], gd3 = tmp[1];
+  var co3 = fil(YRS, COAL, mn, mx)[1];
+  mk('ch3', {type:'bar', data:{labels:y3.map(String), datasets:[
+    {type:'bar', label:'ДНБ өсөлт (%)', data:gd3, backgroundColor:gd3.map(function(v){return v<0?R+'99':A+'99';}), yAxisID:'y'},
+    {type:'line', label:'Нүүрс ($/т)', data:co3, borderColor:T, fill:false, tension:.3, pointRadius:3, yAxisID:'y2'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}, y2:{position:'right', grid:{display:false}, ticks:{font:{size:9}, color:'#7a8599'}}}}});
+
+  // ch4
+  tmp = fil(YRS, IMP, mn, mx);
+  var y4 = tmp[0], im4 = tmp[1];
+  mk('ch4', {type:'line', data:{labels:y4.map(String), datasets:[
+    {label:'Импорт/ДНБ (%)', data:im4, borderColor:T, backgroundColor:T+'22', fill:true, tension:.3, pointRadius:3}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{min:25, max:65, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}}}});
+
+  // ch5
+  var bmn = Math.max(mn, 2015);
+  tmp = fil(BYR, BSH, bmn, mx);
+  var y5 = tmp[0], bs5 = tmp[1];
+  var bc5 = fil(BYR, BCL, bmn, mx)[1];
+  mk('ch5', {type:'bar', data:{labels:y5.map(String), datasets:[
+    {type:'bar', label:'Уул уурхайн төсвийн хувь (%)', data:bs5, backgroundColor:bs5.map(function(v){return v>=30?R+'cc':A+'99';}), yAxisID:'y'},
+    {type:'line', label:'Нүүрс ($/т)', data:bc5, borderColor:G, fill:false, tension:.3, pointRadius:3, yAxisID:'y2'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{min:0, max:40, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}, y2:{position:'right', grid:{display:false}, ticks:{font:{size:9}, color:'#7a8599'}}}}});
+
+  // ch6
+  mk('ch6', {type:'bar', data:{labels:FYR.map(String), datasets:[
+    {label:'Уул уурхайн ГШХО (%)', data:FSH, backgroundColor:FSH.map(function(v){return v>=80?R+'cc':A+'cc';})}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{min:60, max:90, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}}}});
+
+  // ch7
+  tmp = fil(YRS, MFG, mn, mx);
+  var y7 = tmp[0], mf7 = tmp[1];
+  var md7 = fil(YRS, MDN, mn, mx)[1];
+  mk('ch7', {type:'line', data:{labels:y7.map(String), datasets:[
+    {label:'Боловсруулах/ДНБ (%)', data:mf7, borderColor:A, fill:false, tension:.3, pointRadius:3, yAxisID:'y'},
+    {label:'Уул уурхай/ДНБ (%)', data:md7, borderColor:G, borderDash:[5,4], fill:false, tension:.3, pointRadius:3, yAxisID:'y2'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{min:4, max:11, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}, y2:{position:'right', min:0, max:30, grid:{display:false}, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}}}}});
+
+  // ch8
+  var smn = Math.max(mn, 2015);
+  tmp = fil(SYR, SMN, smn, mx);
+  var y8 = tmp[0], sm8 = tmp[1];
+  var sa8 = fil(SYR, SAV, smn, mx)[1];
+  mk('ch8', {type:'line', data:{labels:y8.map(String), datasets:[
+    {label:'Уул уурхайн цалин (сая ₮)', data:sm8, borderColor:G, backgroundColor:G+'18', fill:true, tension:.3, pointRadius:3},
+    {label:'Улсын дундаж (сая ₮)', data:sa8, borderColor:GR, borderDash:[5,4], fill:false, tension:.3, pointRadius:3}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}}},
+    scales:{x:{ticks:tOpts, grid:gOpts}, y:{ticks:{font:{size:9}, color:'#7a8599'}, grid:gOpts}}}});
+
+  // scatter
+  var scA = YRS.map(function(yr,i){return {x:COAL[i], y:GDP[i]};});
+  var scT = YRS.map(function(yr,i){return {x:Math.round(COP[i]/100*10)/10, y:GDP[i]};});
+  mk('chsc', {type:'scatter', data:{datasets:[
+    {label:'Нүүрс vs ДНБ', data:scA, backgroundColor:YRS.map(function(_,i){return i===15?A:'rgba(91,143,232,0.45)';}), pointRadius:YRS.map(function(_,i){return i===15?9:5;})},
+    {label:'Зэс÷100 vs ДНБ', data:scT, backgroundColor:YRS.map(function(_,i){return i===15?T:'rgba(61,191,191,0.45)';}), pointRadius:YRS.map(function(_,i){return i===15?9:5;}), pointStyle:'triangle'}
+  ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:true, position:'bottom', labels:{font:{size:10}, boxWidth:10, padding:6, color:'#7a8599'}},
+      tooltip:{callbacks:{label:function(c){return YRS[c.dataIndex]+': x='+c.parsed.x+', ДНБ='+c.parsed.y+'%';}}}},
+    scales:{x:{title:{display:true, text:'Түүхий эдийн үнэ', font:{size:9}}, ticks:tOpts, grid:gOpts},
+      y:{min:-7, max:20, title:{display:true, text:'ДНБ өсөлт (%)', font:{size:9}}, ticks:{callback:function(v){return v+'%';}, font:{size:9}, color:'#7a8599'}, grid:gOpts}}}});
+
+  // multiplier bars
+  var md = [
+    {l:'Барилга', v:0.066}, {l:'Санхүүгийн зуучлал', v:0.044},
+    {l:'Эрчим хүч', v:0.040}, {l:'Дотоодын тээвэр', v:0.037},
+    {l:'Гадаад тээвэр', v:0.029}, {l:'Худалдаа', v:0.022},
+    {l:'Үйлчилгээ', v:0.018}, {l:'ХАА', v:0.008}, {l:'Боловсруулах', v:0.005}
+  ];
+  var html = md.map(function(d){
+    return '<div class="mr"><div class="ml">'+d.l+'</div><div class="mbw"><div class="mb" style="width:'+Math.round(d.v/0.066*100)+'%"></div></div><div class="mv">'+d.v.toFixed(3)+'</div></div>';
+  }).join('');
+  html += '<div class="ins" style="margin-top:.5rem"><b>Нийт үржүүлэгч: 1.39</b> — Боловсруулах (0.005) болон ХАА (0.008) хамгийн сул. <span class="hi">Импортод хамааралтай бүтэц.</span></div>';
+  document.getElementById('mults').innerHTML = html;
+}
+
+var grp = {exp:['c1','c2'], mac:['c3','c4','c5'], fdi:['c6','c7','c8'], ioa:['imult','isc']};
+function sv(v, btn) {
+  document.querySelectorAll('.btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('.card').forEach(function(c){
+    c.style.display = (v==='all' || (grp[v]||[]).indexOf(c.id)>=0) ? '' : 'none';
+  });
+}
+
+go();
+</script>
+</body>
+</html>
